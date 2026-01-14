@@ -443,7 +443,7 @@ a {
     right: 0;
     background-color: var(--color-bg-white);
     box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
-    display: flex;
+    display: none;
     justify-content: space-around;
     padding: var(--spacing-sm) 0;
     z-index: 999;
@@ -451,7 +451,7 @@ a {
 
 @media (min-width: 1024px) {
     .bottom-nav {
-        display: none;
+        display: flex;
     }
 }
 

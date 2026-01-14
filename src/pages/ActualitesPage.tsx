@@ -1,25 +1,8 @@
-import { useNavigate } from 'react-router-dom';
-import BottomNav from '../components/BottomNav';
+import { Link } from 'react-router-dom';
 import TruthCards from '../components/TruthCards';
+import FadeIn from '../components/FadeIn';
 
 const ActualitesPage = () => {
-  const navigate = useNavigate();
-
-  const handleBack = () => {
-    navigate('/');
-    // Attendre que la navigation soit terminée puis scroller vers la section
-    setTimeout(() => {
-      const section = document.getElementById('actualite');
-      if (section) {
-        const offsetTop = section.offsetTop - 80;
-        window.scrollTo({
-          top: offsetTop,
-          behavior: 'smooth'
-        });
-      }
-    }, 100);
-  };
-
   const socialCards = [
     {
       id: 1,
@@ -87,12 +70,12 @@ const ActualitesPage = () => {
       <section className="page-header page-header-actualites">
         <div className="container">
           <div className="page-header-content" style={{ opacity: 1, transform: 'translateY(0)' }}>
-            <button onClick={handleBack} className="back-link" style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 'var(--spacing-sm)', color: 'rgba(255, 255, 255, 0.9)', fontSize: '0.875rem', fontWeight: 500, padding: 0 }}>
+            <Link to="/#bilan" className="back-link">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M19 12H5M12 19l-7-7 7-7"/>
               </svg>
               <span>Retour</span>
-            </button>
+            </Link>
             <h1 className="page-title">Actualités</h1>
             <p className="page-subtitle">Suivez toute l'actualité de la campagne en temps réel</p>
           </div>
@@ -180,7 +163,6 @@ const ActualitesPage = () => {
           <TruthCards />
         </div>
       </section>
-      <BottomNav />
     </>
   );
 };

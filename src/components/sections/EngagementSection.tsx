@@ -1,6 +1,109 @@
+import { useState, useEffect } from 'react';
 import FadeIn from '../FadeIn';
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
 const EngagementSection = () => {
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [isInstalled, setIsInstalled] = useState(false);
+  const [canInstall, setCanInstall] = useState(false);
+
+  useEffect(() => {
+    // Vérifier si l'app est déjà installée
+    if (window.matchMedia('(display-mode: standalone)').matches) {
+      setIsInstalled(true);
+      return;
+    }
+
+    // Vérifier si le service worker est actif (nécessaire pour PWA)
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.ready.then(() => {
+        // Le service worker est prêt, l'app peut être installable
+        setCanInstall(true);
+      });
+    }
+
+    // Écouter l'événement beforeinstallprompt
+    // Cet événement peut prendre quelques secondes à apparaître
+    const handler = (e: Event) => {
+      e.preventDefault();
+      setDeferredPrompt(e as BeforeInstallPromptEvent);
+      setCanInstall(true);
+    };
+
+    window.addEventListener('beforeinstallprompt', handler);
+
+    // Écouter l'événement appinstalled
+    const installedHandler = () => {
+      setIsInstalled(true);
+      setDeferredPrompt(null);
+      setCanInstall(false);
+    };
+
+    window.addEventListener('appinstalled', installedHandler);
+
+    // Vérifier périodiquement si l'app devient installable
+    // (parfois le prompt n'est pas immédiat)
+    const checkInterval = setInterval(() => {
+      if (!deferredPrompt && !isInstalled) {
+        // Vérifier si on peut détecter l'installabilité autrement
+        // Sur Chrome desktop, l'icône apparaît dans la barre d'adresse
+        // même si beforeinstallprompt n'est pas encore déclenché
+        const isChrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
+        const isEdge = /Edg/.test(navigator.userAgent);
+        
+        if (isChrome || isEdge) {
+          // Sur Chrome/Edge, l'app peut être installable même sans beforeinstallprompt
+          // L'icône apparaîtra dans la barre d'adresse
+          setCanInstall(true);
+        }
+      }
+    }, 2000);
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handler);
+      window.removeEventListener('appinstalled', installedHandler);
+      clearInterval(checkInterval);
+    };
+  }, [deferredPrompt, isInstalled]);
+
+  const handlePWAInstall = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    
+    if (!deferredPrompt) {
+      // Si le prompt n'est pas disponible, vérifier si on peut utiliser l'API native
+      // Sur desktop Chrome/Edge, l'icône apparaît dans la barre d'adresse
+      // On peut aussi essayer de forcer l'affichage via le menu
+      const isChrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
+      const isEdge = /Edg/.test(navigator.userAgent);
+      
+      if (isChrome || isEdge) {
+        // Sur Chrome/Edge desktop, l'icône devrait apparaître dans la barre d'adresse
+        // Si elle n'apparaît pas, c'est que l'app n'est pas encore éligible
+        // (besoin de visiter le site plusieurs fois, ou service worker pas encore actif)
+        alert('L\'icône d\'installation apparaîtra dans la barre d\'adresse de votre navigateur.\n\nSi elle n\'apparaît pas encore :\n- Visitez le site plusieurs fois\n- Attendez quelques secondes\n- Vérifiez que vous êtes en HTTPS (ou localhost)\n\nVous pouvez aussi utiliser le menu (⋮) → "Installer l\'application"');
+      } else {
+        alert('Pour installer l\'application :\n\n- Sur Android : Menu → Installer l\'application\n- Sur iOS : Partager → Sur l\'écran d\'accueil\n- Sur Desktop : Icône d\'installation dans la barre d\'adresse');
+      }
+      return;
+    }
+
+    try {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+
+      if (outcome === 'accepted') {
+        setDeferredPrompt(null);
+      }
+    } catch (error) {
+      console.error('Erreur lors de l\'installation:', error);
+      // Si l'installation échoue, donner des instructions alternatives
+      alert('L\'installation a échoué. Essayez d\'utiliser l\'icône dans la barre d\'adresse de votre navigateur.');
+    }
+  };
   const engagementOptions = [
     {
       id: 1,
@@ -81,8 +184,21 @@ const EngagementSection = () => {
                     <div className="engagement-share-buttons">
                       <a href={option.link} className="btn btn-secondary share-btn">{option.buttonText}</a>
                     </div>
+                  ) : option.id === 4 ? (
+                    <a 
+                      href={option.link} 
+                      className="btn btn-secondary"
+                      onClick={handlePWAInstall}
+                      style={{ 
+                        cursor: (deferredPrompt || canInstall) ? 'pointer' : 'default',
+                        opacity: isInstalled ? 0.6 : 1
+                      }}
+                      title={isInstalled ? 'Application déjà installée' : canInstall ? 'Cliquez pour installer' : 'L\'icône d\'installation apparaîtra dans la barre d\'adresse'}
+                    >
+                      {isInstalled ? 'Déjà installée' : option.buttonText}
+                    </a>
                   ) : (
-                    <a href={option.link} className={option.id === 4 ? "btn btn-secondary" : "btn btn-primary"}>
+                    <a href={option.link} className="btn btn-primary">
                       {option.buttonText}
                     </a>
                   )}

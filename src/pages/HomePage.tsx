@@ -1,5 +1,4 @@
 import Navbar from '../components/Navbar';
-import BottomNav from '../components/BottomNav';
 import Hero from '../components/Hero';
 import CandidatSection from '../components/sections/CandidatSection';
 import BilanSection from '../components/sections/BilanSection';
@@ -8,6 +7,7 @@ import ActualitesSection from '../components/sections/ActualitesSection';
 import EngagementSection from '../components/sections/EngagementSection';
 import Footer from '../components/Footer';
 import Chatbot from '../components/Chatbot';
+import PWAInstallPrompt from '../components/PWAInstallPrompt';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
 
 const HomePage = () => {
@@ -24,7 +24,7 @@ const HomePage = () => {
       <EngagementSection />
       <Footer />
       <Chatbot />
-      <BottomNav />
+      <PWAInstallPrompt />
     </>
   );
 };
