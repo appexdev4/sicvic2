@@ -1,4 +1,5 @@
 import FadeIn from '../FadeIn';
+import InstallPWAButton from '../InstallPWAButton';
 
 const EngagementSection = () => {
   const engagementOptions = [
@@ -81,8 +82,10 @@ const EngagementSection = () => {
                     <div className="engagement-share-buttons">
                       <a href={option.link} className="btn btn-secondary share-btn">{option.buttonText}</a>
                     </div>
+                  ) : option.id === 4 ? (
+                    <InstallPWAButton />
                   ) : (
-                    <a href={option.link} className={option.id === 4 ? "btn btn-secondary" : "btn btn-primary"}>
+                    <a href={option.link} className="btn btn-primary">
                       {option.buttonText}
                     </a>
                   )}

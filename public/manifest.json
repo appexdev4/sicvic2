@@ -1,0 +1,109 @@
+{
+  "name": "Application Citoyenne - Campagne DSN",
+  "short_name": "App Citoyenne",
+  "description": "L'outil numérique qui permet à chaque Congolais de s'informer, de s'engager et d'agir concrètement pour l'avenir du pays.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#009543",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/Assets/icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/Assets/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/Assets/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/Assets/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/Assets/icon-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/Assets/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/Assets/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/Assets/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/Assets/screenshot-mobile.png",
+      "sizes": "540x720",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "/Assets/screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "categories": ["politics", "social", "news"],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Accueil",
+      "description": "Accéder au tableau de bord",
+      "url": "/pwa/dashboard",
+      "icons": [{ "src": "/Assets/icon-96x96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Engagement",
+      "short_name": "Agir",
+      "description": "Choisir votre rôle et agir",
+      "url": "/pwa/engagement",
+      "icons": [{ "src": "/Assets/icon-96x96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Actions Locales",
+      "short_name": "Actions",
+      "description": "Voir les actions près de chez vous",
+      "url": "/pwa/actions-locales",
+      "icons": [{ "src": "/Assets/icon-96x96.png", "sizes": "96x96" }]
+    }
+  ],
+  "share_target": {
+    "action": "/pwa/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}
