@@ -4,12 +4,13 @@ import Chatbot from '../components/Chatbot';
 
 interface SiteLayoutProps {
   children: ReactNode;
+  hideNavbar?: boolean;
 }
 
-const SiteLayout = ({ children }: SiteLayoutProps) => {
+const SiteLayout = ({ children, hideNavbar = false }: SiteLayoutProps) => {
   return (
     <>
-      <Navbar />
+      {!hideNavbar && <Navbar />}
       {children}
       <Chatbot />
     </>

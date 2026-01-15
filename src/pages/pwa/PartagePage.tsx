@@ -80,7 +80,6 @@ const PartagePage = () => {
     <div className="pwa-container">
       <div className="pwa-header">
         <h1 className="pwa-title">Partage & Mobilisation</h1>
-        <p className="pwa-subtitle">Transformez-vous en ambassadeur digital</p>
       </div>
 
       {/* Messages officiels */}

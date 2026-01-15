@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -59,6 +60,55 @@ const Navbar = () => {
     return activeSection === sectionId;
   };
 
+  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    closeMenu();
+    if (location.pathname === '/') {
+      // Si on est déjà sur la page d'accueil, scroller vers #home
+      const homeSection = document.querySelector('#home');
+      if (homeSection) {
+        const offsetTop = (homeSection as HTMLElement).offsetTop - 80;
+        window.scrollTo({
+          top: offsetTop,
+          behavior: 'smooth'
+        });
+      }
+    } else {
+      // Sinon, naviguer vers la page d'accueil
+      navigate('/');
+      // Attendre que la page soit chargée puis scroller
+      setTimeout(() => {
+        const homeSection = document.querySelector('#home');
+        if (homeSection) {
+          const offsetTop = (homeSection as HTMLElement).offsetTop - 80;
+          window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth'
+          });
+        }
+      }, 100);
+    }
+  };
+
+  const handleActualitesClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    closeMenu();
+    if (location.pathname === '/') {
+      // Si on est sur la page d'accueil, scroller vers #actualite
+      const actualiteSection = document.querySelector('#actualite');
+      if (actualiteSection) {
+        const offsetTop = (actualiteSection as HTMLElement).offsetTop - 80;
+        window.scrollTo({
+          top: offsetTop,
+          behavior: 'smooth'
+        });
+      }
+    } else {
+      // Sinon, naviguer vers la page actualités
+      navigate('/actualites');
+    }
+  };
+
   return (
     <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`} id="navbar">
       <div className="container">
@@ -71,9 +121,13 @@ const Navbar = () => {
           
           <ul className={`nav-menu ${isMenuOpen ? 'active' : ''}`} id="navMenu">
             <li>
-              <Link to="/" className={`nav-link ${isRouteActive('/') && isSectionActive('home') ? 'active' : ''}`} onClick={closeMenu}>
+              <a 
+                href="#home" 
+                className={`nav-link ${isRouteActive('/') && isSectionActive('home') ? 'active' : ''}`} 
+                onClick={handleHomeClick}
+              >
                 Accueil
-              </Link>
+              </a>
             </li>
             <li>
               <a href="#candidat" className={`nav-link ${isSectionActive('candidat') ? 'active' : ''}`} onClick={closeMenu}>Leader</a>
@@ -85,9 +139,13 @@ const Navbar = () => {
               <a href="#vision" className={`nav-link ${isSectionActive('vision') ? 'active' : ''}`} onClick={closeMenu}>Vision</a>
             </li>
             <li>
-              <Link to="/actualites" className={`nav-link ${isRouteActive('/actualites') ? 'active' : ''}`} onClick={closeMenu}>
+              <a 
+                href="#actualite" 
+                className={`nav-link ${isRouteActive('/actualites') || isSectionActive('actualite') ? 'active' : ''}`} 
+                onClick={handleActualitesClick}
+              >
                 Actus
-              </Link>
+              </a>
             </li>
             <li>
               <a href="#engagement" className={`nav-link ${isSectionActive('engagement') ? 'active' : ''}`} onClick={closeMenu}>Agir</a>

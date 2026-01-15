@@ -1,8 +1,18 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import BottomNav from '../components/BottomNav';
 import FadeIn from '../components/FadeIn';
 
 const ProjetsPage = () => {
+  // Forcer le scroll en haut de la page au chargement sans animation
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    // Fallback pour les navigateurs qui ne supportent pas 'instant'
+    if (window.scrollY !== 0) {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+  }, []);
   const projets = [
     {
       id: 1,

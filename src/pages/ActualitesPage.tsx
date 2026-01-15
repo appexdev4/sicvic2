@@ -1,25 +1,53 @@
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import BottomNav from '../components/BottomNav';
-import TruthCards from '../components/TruthCards';
+import FadeIn from '../components/FadeIn';
 
 const ActualitesPage = () => {
   const navigate = useNavigate();
 
-  const handleBack = () => {
-    navigate('/');
-    // Attendre que la navigation soit terminée puis scroller vers la section
+  // Forcer le scroll en haut de la page au chargement sans animation
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    // Fallback pour les navigateurs qui ne supportent pas 'instant'
+    if (window.scrollY !== 0) {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+  }, []);
+
+  const handleBackClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    // Forcer la navigation vers la page d'accueil
+    navigate('/', { replace: true });
+    // Attendre que la page soit chargée puis scroller vers bilan
     setTimeout(() => {
-      const section = document.getElementById('actualite');
-      if (section) {
-        const offsetTop = section.offsetTop - 80;
+      const bilanSection = document.getElementById('bilan');
+      if (bilanSection) {
+        const offsetTop = bilanSection.offsetTop - 80;
         window.scrollTo({
           top: offsetTop,
           behavior: 'smooth'
         });
+        // Mettre à jour l'URL avec le hash correct
+        window.history.replaceState(null, '', '/#bilan');
+      } else {
+        // Si la section n'existe pas encore, réessayer après un court délai
+        setTimeout(() => {
+          const bilanSection = document.getElementById('bilan');
+          if (bilanSection) {
+            const offsetTop = bilanSection.offsetTop - 80;
+            window.scrollTo({
+              top: offsetTop,
+              behavior: 'smooth'
+            });
+            window.history.replaceState(null, '', '/#bilan');
+          }
+        }, 500);
       }
     }, 100);
   };
-
   const socialCards = [
     {
       id: 1,
@@ -68,6 +96,22 @@ const ActualitesPage = () => {
       text: "500 jeunes diplômés formés dans le cadre du programme d'emploi des jeunes.",
       image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&h=400&fit=crop&q=80',
       timestamp: 'Il y a 4 jours'
+    },
+    {
+      id: 7,
+      type: 'video' as const,
+      title: 'Conférence de presse',
+      text: 'Le Président répond aux questions des journalistes sur les enjeux du développement.',
+      timestamp: 'Il y a 5 jours',
+      isLive: false
+    },
+    {
+      id: 8,
+      type: 'photo' as const,
+      title: "Lancement du programme d'éducation",
+      text: "Nouveau programme éducatif pour améliorer l'accès à l'éducation dans les zones rurales.",
+      image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=400&fit=crop&q=80',
+      timestamp: 'Il y a 1 semaine'
     }
   ];
 
@@ -87,12 +131,12 @@ const ActualitesPage = () => {
       <section className="page-header page-header-actualites">
         <div className="container">
           <div className="page-header-content" style={{ opacity: 1, transform: 'translateY(0)' }}>
-            <button onClick={handleBack} className="back-link" style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 'var(--spacing-sm)', color: 'rgba(255, 255, 255, 0.9)', fontSize: '0.875rem', fontWeight: 500, padding: 0 }}>
+            <a href="/#bilan" onClick={handleBackClick} className="back-link">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M19 12H5M12 19l-7-7 7-7"/>
               </svg>
               <span>Retour</span>
-            </button>
+            </a>
             <h1 className="page-title">Actualités</h1>
             <p className="page-subtitle">Suivez toute l'actualité de la campagne en temps réel</p>
           </div>
@@ -176,8 +220,6 @@ const ActualitesPage = () => {
               ))}
             </div>
           </FadeIn>
-          
-          <TruthCards />
         </div>
       </section>
       <BottomNav />
@@ -186,3 +228,4 @@ const ActualitesPage = () => {
 };
 
 export default ActualitesPage;
+

@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usePWA } from '../../contexts/PWAContext';
-import { UserRole } from '../../types/pwa';
 
 const DashboardPage = () => {
-  const { userStatus, userProfile, notifications, localActions } = usePWA();
+  const { userStatus, notifications, localActions } = usePWA();
   const [unreadNotifications, setUnreadNotifications] = useState(0);
 
   useEffect(() => {
@@ -13,81 +12,16 @@ const DashboardPage = () => {
     }
   }, [notifications]);
 
-  const getRoleLabel = (role: UserRole): string => {
-    const labels: Record<UserRole, string> = {
-      visiteur: 'Visiteur',
-      sympathisant: 'Sympathisant',
-      ambassadeur: 'Ambassadeur Digital',
-      militant: 'Militant Actif'
-    };
-    return labels[role];
-  };
-
-  const getRoleColor = (role: UserRole): string => {
-    const colors: Record<UserRole, string> = {
-      visiteur: '#7F8C8D',
-      sympathisant: '#009543',
-      ambassadeur: '#FBDE4A',
-      militant: '#DC241F'
-    };
-    return colors[role];
-  };
-
-  const getWelcomeMessage = (): string => {
-    if (!userStatus) return 'Bienvenue !';
-    
-    const messages: Record<UserRole, string> = {
-      visiteur: 'Bienvenue ! Rejoignez le mouvement.',
-      sympathisant: 'Merci de votre soutien !',
-      ambassadeur: 'Merci d\'être notre ambassadeur !',
-      militant: 'Merci pour votre engagement !'
-    };
-    return messages[userStatus.role];
-  };
-
   const nextAction = localActions && localActions.length > 0 
     ? localActions[0] 
     : null;
 
   return (
     <div className="pwa-container">
-      {unreadNotifications > 0 && (
-        <div className="pwa-header">
-          <Link to="/pwa/notifications" className="notification-badge">
-            {unreadNotifications}
-          </Link>
-        </div>
-      )}
-
-      {/* Message de bienvenue */}
-      <section className="pwa-welcome">
-        <div className="welcome-card">
-          <div className="welcome-content">
-            <div className="welcome-user-section">
-              <div className="user-avatar">
-                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-              </div>
-              <div className="user-name">{userProfile?.name || 'Citoyen Congolais'}</div>
-            </div>
-            <div className="welcome-message-section">
-              {userStatus && (
-                <div className="user-status-badge" style={{ backgroundColor: getRoleColor(userStatus.role) }}>
-                  <span className="status-label">{getRoleLabel(userStatus.role)}</span>
-                  <span className="status-level">Niveau {userStatus.level}</span>
-                </div>
-              )}
-              <h2 className="welcome-title">{getWelcomeMessage()}</h2>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Résumé rapide */}
       {userStatus && (
         <section className="pwa-summary">
+          <h3 className="section-title">Mes statistiques</h3>
           <div className="summary-grid">
             <div className="summary-card">
               <div className="summary-icon">

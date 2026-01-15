@@ -118,7 +118,6 @@ const ActionsLocalesPage = () => {
     <div className="pwa-container">
       <div className="pwa-header">
         <h1 className="pwa-title">Actions Locales</h1>
-        <p className="pwa-subtitle">Connectez-vous aux actions terrain</p>
       </div>
 
       {/* Sélection de zone */}

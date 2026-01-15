@@ -106,7 +106,6 @@ const EngagementPage = () => {
     <div className="pwa-container">
       <div className="pwa-header">
         <h1 className="pwa-title">Engagement Citoyen</h1>
-        <p className="pwa-subtitle">Choisissez votre rôle dans la campagne</p>
       </div>
 
       {/* Statut actuel */}
